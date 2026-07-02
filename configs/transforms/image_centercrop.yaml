@@ -1,0 +1,3 @@
+_target_: transforms.image_centercrop.CenterCropImage
+_partial_: True
+shape: 224

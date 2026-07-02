@@ -1,0 +1,10 @@
+# @package _global_
+
+# runs normal training but with verbosity and with wandb disabled
+
+defaults:
+  - verbose
+
+# disable wandb logging
+logger:
+  wandb: null

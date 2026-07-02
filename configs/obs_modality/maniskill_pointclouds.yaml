@@ -1,0 +1,46 @@
+# @package _global_
+
+defaults:
+  - /transforms@data.preprocess.t10_resize: image_resize
+
+  - /transforms@data.preprocess.t15_to_pcd: to_pointcloud
+  
+  - /transforms@data.preprocess.t20_crop_pcd: pointcloud_crop_maniskill
+
+  - /transforms@data.preprocess.t99_cleanup: cleanup
+
+  - /transforms@data.gpu_batch_transforms.t2_sample_voxel: pointcloud_downsample_voxel
+
+  # apply jitter data augmentation
+  - /transforms@data.gpu_batch_transforms.t10_jitter: jitter
+
+data:
+  preprocess:
+    # we save the preprocessed data to a unique path so as not to overwrite other obs modalities
+    root_dir: ${paths.preprocessed_dir}/${data.task_suite}/${data.name}_pointclouds
+
+    t10_resize:
+      shape: 128  # rescale streams from 256x256 to 128x128
+
+    t15_to_pcd:
+      color: False
+      max_depth: 2.0  # in meters
+      warn_min_points: 100
+
+    t99_cleanup:
+      keep_stream_types: []  # keep no stream types, i.e. remove all
+
+  gpu_batch_transforms:
+    t2_sample_voxel:
+      size: 0.01
+
+    t10_jitter:
+      sigma: 0.005
+
+# disable the batch size finder for point clouds, because the data points 
+# don't have a consistent memory size
+callbacks:
+  batch_size_finder: null
+
+# metadata
+modality: pointcloud

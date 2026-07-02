@@ -1,0 +1,8 @@
+name: panda4
+ip_address: ???
+arm_port: 50053
+gripper_port: 50054
+home_pose: null
+reset_duration: null
+gripper_speed: 0.1
+gripper_force: 0.1

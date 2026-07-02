@@ -1,0 +1,24 @@
+# Reference:
+# https://github.com/YanjieZe/3D-Diffusion-Policy/blob/master/3D-Diffusion-Policy/diffusion_policy_3d/config/dp3.yaml
+# https://github.com/YanjieZe/3D-Diffusion-Policy/blob/master/3D-Diffusion-Policy/diffusion_policy_3d/model/vision/pointnet_extractor.py#L109
+
+name: dp3_tokenizer
+_target_: transforms.dp3_tokenizer.DiffusionPolicy3DTokenizer
+_partial_: True
+embed_dim: ${..embed_dim}
+mlp_1:
+  _target_: models.mlp.MlpModel
+  _partial_: True  # requires in_features
+  hidden_sizes: [128, 256]  # original uses [64, 128]
+  out_features: 256
+  activation: ReLU
+  norm: LayerNorm
+  plain_last: False
+mlp_2:
+  # MLP 2 is just a linear layer and a LayerNorm
+  _target_: models.mlp.MlpModel
+  _partial_: True  # requires in_features and out_features
+  norm: LayerNorm
+token_pos_encoder:
+  _target_: torch.nn.Embedding
+  _partial_: True  # requires num_embeddings and embedding_dim

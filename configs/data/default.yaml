@@ -1,0 +1,11 @@
+task: null
+task_suite: null
+batch_size: ${platform.batch_size}
+eval_mode: null  # "env" to validate in the environment (sim or real) or a float to validate on subset of training data
+num_workers: ${platform.num_workers}
+pin_memory: ${platform.pin_memory}
+prefetch_factor: ${platform.prefetch_factor}
+preprocess:
+  # default root dir, overwrite for specific modalities so they don't overwrite each other
+  root_dir: ${paths.preprocessed_dir}/${oc.select:data.name,unknown}_base
+  backend: ${platform.preprocess_backend}

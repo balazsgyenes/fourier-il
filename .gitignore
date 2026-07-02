@@ -1,0 +1,50 @@
+### Python ###
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+*.whl
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+
+### Other ###
+# log folders
+/logs/
+/wandb/
+
+# hydra output folders (anywhere, not just in root folder)
+outputs/
+multirun/
+
+# training and validation data
+/datasets/
+/preprocessed_datasets/
+/debug_preprocessed_datasets/
+
+# acquisitions for camera calibration
+/calibration_data/
+
+# models downloaded from WandB
+/artifacts/
+
+# recorded rollouts
+/recordings/

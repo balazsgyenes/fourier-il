@@ -1,0 +1,6 @@
+name: pointpatcher
+_target_: transforms.pointpatcher.PointPatcher
+_partial_: True
+patch_size: ???
+oversampling_ratio: ???
+fps_random_start: True

@@ -1,0 +1,35 @@
+# usage: python test.py -cn test_on_dataset
+
+defaults:
+  - data: ???
+  - callbacks: null
+  - logger:
+  - python_logging: default
+  - paths: default
+  - hydra: checkpoint_dir_naming
+  - _self_
+  - platform: default
+  - optional local: default
+  - debug: verbose
+
+# task name, determines output directory path
+job_type: test_on_dataset
+
+checkpoint:
+  # either specify a complete checkpoint path...
+  log_dir: 
+  # ...or specify the wandb run name
+  wandb_run_id: 
+  # project and entity are only needed if they differ from the settings in the wandb logger config
+  wandb_project: WANDB_PROJECT
+  wandb_entity: WANDB_ENTITY
+  epochs: last  # options: last, all, last_n (default: last)
+  artifact_version:  # e.g. latest, v0, v1, v2, ... (overrides epochs if set)
+  use_artifact: false  # sets the current run to be a consumer of the artifact (doesn't make sense for resumed runs)
+
+data:
+  eval_mode: dataset
+
+trainer:
+  default_root_dir: ${paths.output_dir}
+  log_every_n_steps: 10

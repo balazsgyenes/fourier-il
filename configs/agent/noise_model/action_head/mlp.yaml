@@ -1,0 +1,5 @@
+name: mlp
+_target_: models.mlp.MlpModel
+_partial_: True
+hidden_sizes: 100
+activation: GELU

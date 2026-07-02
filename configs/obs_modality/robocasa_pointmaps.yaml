@@ -1,0 +1,28 @@
+# @package _global_
+
+defaults:
+  - /transforms@data.preprocess.t15_to_pointmap: to_pointmap
+
+  - /transforms@data.preprocess.t99_cleanup: cleanup
+
+  # apply jitter data augmentation
+  - /transforms@data.gpu_batch_transforms.t10_jitter: jitter
+
+data:
+  preprocess:
+    # we save the preprocessed data to a unique path so as not to overwrite other obs modalities
+    root_dir: ${paths.preprocessed_dir}/${data.task_suite}/${data.name}_pointmaps
+
+    t15_to_pointmap:
+      color: False
+      max_depth: null  # disabled because we don't know the effect of setting points far away to zero depth
+
+    t99_cleanup:
+      keep_stream_types: pointmap  # only keep pointmap streams
+
+  gpu_batch_transforms:
+    t10_jitter:
+      sigma: 0.002
+
+# metadata
+modality: pointmap

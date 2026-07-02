@@ -1,0 +1,4 @@
+_target_: transforms.to_pointmap.ToPointMap
+_partial_: True
+color: False
+max_depth: null
